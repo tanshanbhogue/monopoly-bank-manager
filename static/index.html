@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monopoly Bank Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🏦 Monopoly Bank Manager</h1>
+  <button id="resetBtn" class="danger-btn">Reset Game</button>
+</header>
+
+<main>
+  <section class="panel" id="players-panel">
+    <h2>Players</h2>
+
+    <form id="addPlayerForm" class="inline-form">
+      <input type="text" id="playerName" placeholder="Player name" required>
+      <input type="number" id="startingBalance" placeholder="Starting balance" value="1500" min="0">
+      <button type="submit">Add Player</button>
+    </form>
+
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <table id="playersTable">
+      <thead>
+        <tr><th>Player</th><th>Balance</th><th></th></tr>
+      </thead>
+      <tbody id="playersBody">
+        <!-- populated by JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" id="transaction-panel">
+    <h2>New Transaction</h2>
+
+    <form id="transactionForm" class="txn-form">
+      <div class="txn-row">
+        <label>From</label>
+        <select id="fromSelect" required></select>
+      </div>
+      <div class="txn-row">
+        <label>To</label>
+        <select id="toSelect" required></select>
+      </div>
+      <div class="txn-row">
+        <label>Amount</label>
+        <input type="number" id="amountInput" min="1" step="1" required>
+      </div>
+      <div class="txn-row">
+        <label>Note</label>
+        <input type="text" id="noteInput" placeholder="e.g. Rent on Park Place">
+      </div>
+      <button type="submit">Send Payment</button>
+    </form>
+  </section>
+
+  <section class="panel" id="history-panel">
+    <h2>Transaction History</h2>
+    <table id="historyTable">
+      <thead>
+        <tr><th>Time</th><th>From</th><th>To</th><th>Amount</th><th>Note</th></tr>
+      </thead>
+      <tbody id="historyBody">
+        <!-- populated by JS -->
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

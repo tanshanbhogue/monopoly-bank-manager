@@ -1,0 +1,164 @@
+:root {
+  --board-green: #1b7a3d;
+  --board-red: #c0392b;
+  --gold: #d4af37;
+  --cream: #f5f0e1;
+  --dark: #222;
+  --border: #cfc7ad;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+header {
+  background: var(--board-green);
+  color: white;
+  padding: 18px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+main {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+#history-panel {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: var(--board-green);
+  font-size: 1.1rem;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 8px;
+}
+
+.inline-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.inline-form input {
+  flex: 1;
+  min-width: 120px;
+}
+
+input, select, button {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+button {
+  background: var(--board-green);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+
+button:hover { opacity: 0.85; }
+
+.danger-btn {
+  background: var(--board-red);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+th {
+  color: var(--board-green);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.balance-positive { color: var(--board-green); font-weight: 600; }
+.balance-negative { color: var(--board-red); font-weight: 600; }
+
+.remove-btn {
+  background: transparent;
+  color: var(--board-red);
+  border: 1px solid var(--board-red);
+  padding: 3px 8px;
+  font-size: 0.75rem;
+}
+
+.txn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.txn-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.txn-row label {
+  width: 70px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.txn-row select, .txn-row input {
+  flex: 1;
+}
+
+.error-box {
+  background: #fdecea;
+  color: var(--board-red);
+  border: 1px solid var(--board-red);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.hidden { display: none; }
+
+@media (max-width: 720px) {
+  main { grid-template-columns: 1fr; }
+  #history-panel { grid-column: auto; }
+}
